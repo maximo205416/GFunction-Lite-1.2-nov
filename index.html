@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Novedades | GFunction Lite V1.2</title>
+
+<style>
+:root {
+    --bg: #f3f6fc;
+    --text: #202b40;
+    --muted: #78859b;
+    --blue: #739cf5;
+    --orange: #f3a66d;
+    --glass: rgba(255,255,255,.66);
+    --border: rgba(255,255,255,.85);
+    --shadow: 0 18px 55px rgba(80,105,150,.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 35px 18px 25px;
+    font-family: Inter, -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 10% 5%, #dceaff 0, transparent 38%),
+        radial-gradient(ellipse at 90% 15%, #ffe9d9 0, transparent 35%),
+        radial-gradient(ellipse at 50% 100%, #e9e3ff 0, transparent 42%),
+        var(--bg);
+}
+
+.container {
+    max-width: 760px;
+    margin: auto;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-mark {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    color: white;
+    font-weight: 800;
+    font-size: 19px;
+    background: linear-gradient(135deg, #79a8ff, #a18cf4);
+    box-shadow: 0 7px 20px rgba(113,148,235,.25);
+}
+
+.brand-name {
+    font-size: 16px;
+    font-weight: 750;
+    letter-spacing: -.4px;
+}
+
+.version {
+    padding: 8px 13px;
+    border: 1px solid rgba(255,255,255,.8);
+    background: rgba(255,255,255,.55);
+    border-radius: 30px;
+    color: #64799e;
+    font-size: 12px;
+    font-weight: 700;
+    backdrop-filter: blur(15px);
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 38px 35px;
+    border-radius: 30px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(22px);
+    margin-bottom: 22px;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    right: -65px;
+    top: -80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #c8dcff, #f8d9c4);
+    opacity: .7;
+}
+
+.eyebrow {
+    position: relative;
+    z-index: 1;
+    color: #7898ce;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+h1 {
+    position: relative;
+    z-index: 1;
+    margin: 12px 0 8px;
+    font-size: clamp(30px, 6vw, 43px);
+    letter-spacing: -1.8px;
+}
+
+.subtitle {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.section {
+    padding: 26px;
+    margin-bottom: 18px;
+    border-radius: 25px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(20px);
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 18px;
+}
+
+.section-icon {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #e8efff;
+    color: #658bd9;
+    font-size: 17px;
+}
+
+h2 {
+    margin: 0;
+    font-size: 19px;
+    letter-spacing: -.4px;
+}
+
+.section-subtitle {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.current-version {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 16px;
+    border-radius: 16px;
+    background: rgba(231,239,255,.7);
+    margin-bottom: 20px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #65bd91;
+    box-shadow: 0 0 0 4px rgba(101,189,145,.13);
+}
+
+.current-version strong {
+    font-size: 14px;
+}
+
+.current-version span {
+    margin-left: auto;
+    color: #658b78;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.update {
+    position: relative;
+    padding: 17px 0 17px 20px;
+    border-left: 2px solid #dce7fa;
+    margin-left: 6px;
+}
+
+.update::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 23px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #87aaf0;
+    box-shadow: 0 0 0 4px #edf2ff;
+}
+
+.update:last-child {
+    padding-bottom: 0;
+}
+
+.update h3 {
+    margin: 0 0 7px;
+    font-size: 15px;
+    letter-spacing: -.2px;
+}
+
+.update p {
+    margin: 0;
+    color: #748198;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.update-label {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: #eaf1ff;
+    color: #668bd4;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.update-label.new {
+    background: #fff0e4;
+    color: #d78c53;
+}
+
+.download-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 17px 19px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 750;
+    border-radius: 16px;
+    background: linear-gradient(110deg, #77a4f5, #9b91ed);
+    box-shadow: 0 9px 22px rgba(113,148,235,.23);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.download-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 27px rgba(113,148,235,.3);
+}
+
+footer {
+    padding: 20px 10px;
+    text-align: center;
+    color: #929eb1;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+@media (max-width: 520px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .hero {
+        padding: 29px 23px;
+    }
+
+    .section {
+        padding: 20px 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark">G</div>
+            <div class="brand-name">GFunction Lite</div>
+        </div>
+
+        <div class="version">V1.2</div>
+    </header>
+
+    <section class="hero">
+        <div class="eyebrow">NOVEDADES OFICIALES</div>
+        <h1>Siempre al día.</h1>
+        <p class="subtitle">
+            Descubre las novedades, mejoras y cambios
+            de GFunction Lite.
+        </p>
+    </section>
+
+    <section class="section">
+
+        <div class="section-heading">
+            <div class="section-icon">✦</div>
+            <div>
+                <h2>Versión actual</h2>
+                <p class="section-subtitle">Última edición publicada</p>
+            </div>
+        </div>
+
+        <div class="current-version">
+            <div class="status-dot"></div>
+            <strong>GFunction Lite V1.2</strong>
+            <span>ACTUAL</span>
+        </div>
+
+        <div class="update">
+            <span class="update-label new">NUEVO</span>
+            <h3>Nuevo comando ordinal femenino</h3>
+            <p>
+                Se incorpora <strong>gra</strong>, que permite
+                escribir el símbolo ordinal femenino (ª).
+                Ahora están disponibles los dos signos ordinales.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="section">
+
+        <div class="section-heading">
+            <div class="section-icon">◷</div>
+            <div>
+                <h2>Historial de novedades</h2>
+                <p class="section-subtitle">Cambios de versiones anteriores</p>
+            </div>
+        </div>
+
+        <div class="update">
+            <span class="update-label">BETA 3</span>
+            <h3>Nuevo comando UPD</h3>
+            <p>
+                Permite acceder a GFunction Download.
+            </p>
+        </div>
+
+        <div class="update">
+            <span class="update-label">BETA 3</span>
+            <h3>Actualización de NOV</h3>
+            <p>
+                Ahora proporciona un enlace directo
+                a la página oficial de novedades.
+            </p>
+        </div>
+
+        <div class="update">
+            <span class="update-label">BETA 3</span>
+            <h3>Nuevo sistema de enlaces</h3>
+            <p>
+                Información más organizada mediante enlaces
+                a páginas específicas.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="section">
+
+        <div class="section-heading">
+            <div class="section-icon">↗</div>
+            <div>
+                <h2>Enlaces</h2>
+                <p class="section-subtitle">Más información sobre GFunction Lite</p>
+            </div>
+        </div>
+
+        <a class="download-link"
+           href="https://gfunctiondownload.pages.dev/">
+            <span>Ir a GFunction Download</span>
+            <span>↗</span>
+        </a>
+
+    </section>
+
+    <footer>
+        GFunction Lite · V1.2
+        <br>
+        Página oficial de novedades
+    </footer>
+
+</div>
+
+</body>
+</html>
